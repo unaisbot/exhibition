@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leaderboard/{entryId} {
+      // Exhibition visitors can submit a score and read the public leaderboard.
+      // No client-side update or delete is permitted.
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly([
+          'name', 'type', 'institution', 'teamMembers', 'score', 'correct', 'createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.type in ['individual', 'team']
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 100
+        && request.resource.data.correct is int
+        && request.resource.data.correct >= 0
+        && request.resource.data.correct <= 10;
+      allow update, delete: if false;
+    }
+  }
+}

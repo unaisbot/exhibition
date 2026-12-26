@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123b2b" />
+  <meta name="description" content="PTERO-QUIZ — an interactive pteridophyte conservation and sustainable utilisation quiz for science exhibitions." />
+  <title>PTERO-QUIZ | The Wonderful World of Pteridophytes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="PTERO-QUIZ home"><span class="brand-mark">✳</span><span>PTERO<span class="brand-dash">-</span>QUIZ</span></a>
+    <div class="top-actions">
+      <span class="live-pill"><i></i><span data-en="EXHIBITION MODE" data-ml="പ്രദർശന മോഡ്">EXHIBITION MODE</span></span>
+      <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch language">EN <span>/</span> മലയാളം</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen home-screen active">
+      <div class="institution-logos" aria-label="Institutional logos">
+        <div class="logo-slot"><span class="logo-symbol">K</span><div><strong>KSCSTE</strong><small>Kerala State Council for Science,<br>Technology and Environment</small></div></div>
+        <span class="logo-divider"></span>
+        <div class="logo-slot"><span class="logo-symbol mbgips-symbol">✿</span><div><strong>KSCSTE – MBGIPS</strong><small>Malabar Botanical Garden and<br>Institute for Plant Sciences</small></div></div>
+        <span class="logo-divider"></span>
+        <div class="logo-slot"><span class="logo-symbol congress-symbol">✣</span><div><strong>Kerala Science<br>Congress</strong></div></div>
+      </div>
+      <div class="poster-hero">
+        <p class="poster-kicker" data-en="KERALA SCIENCE CONGRESS" data-ml="കേരള ശാസ്ത്ര കോൺഗ്രസ്">KERALA SCIENCE CONGRESS</p>
+        <div class="poster-rule"><span></span><i>❧</i><span></span></div>
+        <h2 class="poster-institute">KSCSTE – MBGIPS</h2>
+        <p class="poster-theme" data-en="Conservation and Sustainable Utilisation of" data-ml="ടെറിഡോഫൈറ്റുകളുടെ സംരക്ഷണവും സുസ്ഥിര ഉപയോഗവും">Conservation and Sustainable Utilisation of</p>
+        <div class="poster-title-wrap">
+          <svg class="fern-art fern-left" viewBox="0 0 180 260" aria-hidden="true"><path d="M25 250C45 185 25 125 82 45C105 13 142 14 151 40C162 70 128 91 106 72C91 58 101 37 118 37"/><path d="M43 202C20 190 10 174 14 158C35 151 52 165 54 184M51 166C25 148 23 128 34 113C56 113 68 132 62 151M65 132C45 105 50 85 66 74C88 83 91 104 78 121M83 98C72 69 83 51 101 45C120 59 115 80 98 91"/><path d="M32 214C57 209 73 220 75 241M47 182C72 174 89 183 94 202M64 148C89 139 105 149 109 167"/></svg>
+          <h1>Pteridophytes</h1>
+          <svg class="fern-art fern-right" viewBox="0 0 180 260" aria-hidden="true"><path d="M25 250C55 193 54 120 105 48C126 18 153 22 160 42"/><path d="M45 212C22 205 13 188 18 171C39 163 56 178 56 196M60 178C36 165 31 146 42 130C64 130 75 149 69 166M77 143C55 124 57 104 72 90C94 97 101 117 89 134M96 108C83 83 91 63 109 55C127 68 123 88 109 100M115 78C111 54 124 39 142 38"/><path d="M42 225C67 218 84 229 87 247M59 192C83 183 100 194 103 213M78 157C101 149 117 160 120 178"/></svg>
+        </div>
+        <div class="poster-underline"></div>
+        <button id="startButton" class="poster-start" type="button"><span data-en="Take Part in the Quiz" data-ml="ക്വിസിൽ പങ്കെടുക്കൂ">Take Part in the Quiz</span><b aria-hidden="true">▶</b></button>
+        <p class="poster-footnote" data-en="10 QUESTIONS · EXPLORE · LEARN · CONSERVE" data-ml="10 ചോദ്യങ്ങൾ · അറിയാം · പഠിക്കാം · സംരക്ഷിക്കാം">10 QUESTIONS · EXPLORE · LEARN · CONSERVE</p>
+      </div>
+      <div class="home-bottom-wave" aria-hidden="true"><span></span><b></b></div>
+    </section>
+
+    <section id="participantScreen" class="screen narrow-screen">
+      <button class="back-link" data-go="homeScreen" type="button">← <span data-en="Back to home" data-ml="ഹോം പേജിലേക്ക്">Back to home</span></button>
+      <div class="section-heading"><p class="eyebrow">01 / YOUR DETAILS</p><h2 data-en="Before we begin…" data-ml="തുടങ്ങുന്നതിന് മുമ്പ്…">Before we begin…</h2><p data-en="Tell us who is taking the challenge." data-ml="ക്വിസിൽ പങ്കെടുക്കുന്ന വ്യക്തിയുടെ വിവരങ്ങൾ നൽകുക.">Tell us who is taking the challenge.</p></div>
+      <form id="participantForm" class="participant-card">
+        <label><span data-en="Participation type" data-ml="പങ്കെടുക്കുന്ന രീതി">Participation type</span><select id="participantType"><option value="individual" data-en="Individual" data-ml="വ്യക്തിഗതം">Individual</option><option value="team" data-en="Team" data-ml="ടീം">Team</option></select></label>
+        <label><span id="nameLabel">Your name</span><input id="participantName" required maxlength="60" autocomplete="name" placeholder="Enter name" /></label>
+        <label><span data-en="College / School (optional)" data-ml="കോളേജ് / സ്കൂൾ (നിർബന്ധമില്ല)">College / School (optional)</span><input id="institution" maxlength="100" placeholder="Institution name" /></label>
+        <label id="teamMembersWrap" class="hidden"><span data-en="Team members (optional)" data-ml="ടീം അംഗങ്ങൾ (നിർബന്ധമില്ല)">Team members (optional)</span><input id="teamMembers" maxlength="180" placeholder="Separate names with commas" /></label>
+        <button class="primary-button full-button" type="submit"><span data-en="LET'S PLAY" data-ml="കളിക്കാം">LET'S PLAY</span><b>↗</b></button>
+        <p class="privacy-note" data-en="Your name and score may appear on the exhibition leaderboard." data-ml="നിങ്ങളുടെ പേരും സ്കോറും പ്രദർശന ലീഡർബോർഡിൽ കാണിച്ചേക്കാം.">Your name and score may appear on the exhibition leaderboard.</p>
+      </form>
+    </section>
+
+    <section id="quizScreen" class="screen quiz-screen">
+      <div class="quiz-topline"><div><span class="round-label" data-en="PTERO-QUIZ / CHALLENGE" data-ml="PTERO-QUIZ / വെല്ലുവിളി">PTERO-QUIZ / CHALLENGE</span><strong id="questionCounter">QUESTION 01 / 10</strong></div><div class="timer-wrap"><span>◷</span><strong id="timer">00:30</strong></div></div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <div class="question-layout">
+        <div class="question-main">
+          <div class="question-meta"><span id="categoryLabel" class="category-chip">IDENTIFICATION</span><span id="questionPoints">10 POINTS</span></div>
+          <h2 id="questionText">Loading question…</h2>
+          <p id="questionMalayalam" class="question-translation"></p>
+          <div class="question-image-frame"><img id="questionImage" src="" alt="Question photograph" /><span class="image-corner-tag" data-en="OBSERVE CLOSELY" data-ml="ശ്രദ്ധിച്ച് നിരീക്ഷിക്കുക">OBSERVE CLOSELY</span></div>
+          <div class="image-credit" id="imageCredit">Image for educational identification</div>
+        </div>
+        <aside class="answer-panel"><div class="answer-panel-head"><span data-en="CHOOSE YOUR ANSWER" data-ml="ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക">CHOOSE YOUR ANSWER</span><small>SELECT ONE</small></div><div id="optionsGrid" class="options-grid"></div><button id="nextButton" class="primary-button next-button" type="button" disabled><span data-en="LOCK ANSWER" data-ml="ഉത്തരം ഉറപ്പാക്കുക">LOCK ANSWER</span><b>↗</b></button><p class="answer-hint" data-en="Tap an image card to select your answer." data-ml="ഉത്തരം തിരഞ്ഞെടുക്കാൻ ചിത്രത്തിൽ അമർത്തുക.">Tap an image card to select your answer.</p></aside>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen narrow-screen result-screen">
+      <div class="result-emblem">✳</div><p class="eyebrow" data-en="CHALLENGE COMPLETED" data-ml="വെല്ലുവിളി പൂർത്തിയായി">CHALLENGE COMPLETED</p><h2 data-en="You explored the fern world." data-ml="ഫേണുകളുടെ ലോകം നിങ്ങൾ അന്വേഷിച്ചു.">You explored the fern world.</h2>
+      <div class="score-card"><span data-en="YOUR SCORE" data-ml="നിങ്ങളുടെ സ്കോർ">YOUR SCORE</span><strong id="finalScore">0<span>/100</span></strong><p id="resultMessage">Every answer is a new discovery.</p><div class="score-track"><div id="scoreBar" class="score-fill"></div></div><div class="result-stats"><div><b id="correctCount">0</b><small data-en="CORRECT" data-ml="ശരി">CORRECT</small></div><div><b id="wrongCount">0</b><small data-en="TO EXPLORE" data-ml="വീണ്ടും പഠിക്കാം">TO EXPLORE</small></div><div><b>10</b><small data-en="QUESTIONS" data-ml="ചോദ്യങ്ങൾ">QUESTIONS</small></div></div></div>
+      <div class="result-actions"><button id="playAgainButton" class="primary-button" type="button"><span data-en="PLAY AGAIN" data-ml="വീണ്ടും കളിക്കാം">PLAY AGAIN</span><b>↗</b></button><button id="leaderboardButton" class="secondary-button" type="button" data-en="VIEW LEADERBOARD" data-ml="ലീഡർബോർഡ് കാണുക">VIEW LEADERBOARD</button></div>
+      <div class="review-box"><h3 data-en="LEARN FROM THE ANSWERS" data-ml="ഉത്തരങ്ങളിൽ നിന്ന് പഠിക്കാം">LEARN FROM THE ANSWERS</h3><div id="answerReview"></div></div>
+    </section>
+
+    <section id="leaderboardScreen" class="screen narrow-screen">
+      <button class="back-link" data-go="homeScreen" type="button">← <span data-en="Back to home" data-ml="ഹോം പേജിലേക്ക്">Back to home</span></button>
+      <div class="section-heading"><p class="eyebrow">PTERO-QUIZ / HALL OF FAME</p><h2 data-en="Fern champions." data-ml="ഫേൺ ചാമ്പ്യന്മാർ.">Fern champions.</h2><p data-en="Celebrating curious minds and conservation champions." data-ml="അറിവിനെയും സംരക്ഷണ താൽപര്യത്തെയും ആദരിക്കുന്നു.">Celebrating curious minds and conservation champions.</p></div>
+      <div class="leaderboard-card"><div class="leaderboard-head"><span>#</span><span data-en="PARTICIPANT" data-ml="പങ്കാളി">PARTICIPANT</span><span data-en="SCORE" data-ml="സ്കോർ">SCORE</span></div><div id="leaderboardRows"><p class="empty-state">Loading leaderboard…</p></div><p id="leaderboardStatus" class="privacy-note"></p></div>
+      <button class="primary-button full-button" id="leaderboardPlayButton" type="button"><span data-en="TAKE THE CHALLENGE" data-ml="വെല്ലുവിളി ഏറ്റെടുക്കൂ">TAKE THE CHALLENGE</span><b>↗</b></button>
+    </section>
+  </main>
+  <footer><span>© PTERO-QUIZ • PTERIDOPHYTE CONSERVATION & SUSTAINABLE UTILISATION</span><span data-en="LEARN THE PAST. PROTECT THE FUTURE." data-ml="ഭൂതകാലത്തെ അറിയാം. ഭാവിയെ സംരക്ഷിക്കാം.">LEARN THE PAST. PROTECT THE FUTURE.</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
