@@ -26,3 +26,10 @@ body{background:#fff;color:#123b2b}
 @media(max-width:760px){.institution-logos{gap:10px;padding:10px 8px;min-height:85px}.logo-slot{gap:5px}.logo-symbol{width:32px;height:32px;font-size:20px;border-width:2px}.mbgips-symbol,.congress-symbol{font-size:26px}.logo-slot small{display:none}.logo-slot strong{font-size:9px}.logo-divider{height:42px}.poster-hero{min-height:520px;padding-bottom:70px}.poster-kicker{font-size:clamp(27px,6vw,42px)}.poster-institute{font-size:clamp(20px,4.5vw,30px)}.poster-theme{font-size:13px;padding:10px 14px}.poster-title-wrap{min-height:145px;width:100%}.poster-title-wrap h1{font-size:clamp(52px,12vw,82px);letter-spacing:-3px}.fern-art{width:54px;opacity:.7}.fern-left{left:-7px}.fern-right{right:-7px}.poster-start{min-width:260px;gap:15px;font-size:19px;padding:11px 16px 11px 22px}.poster-start b{width:39px;height:39px}.poster-footnote{font-size:8px;letter-spacing:1.2px}.home-bottom-wave{height:48px}}
 @media(max-width:390px){.logo-slot{gap:3px}.logo-symbol{width:27px;height:27px}.logo-slot strong{font-size:8px}.poster-title-wrap h1{font-size:49px}.fern-art{width:42px}}
 .institution-logo-image{display:block;max-width:210px;max-height:70px;width:auto;height:auto;object-fit:contain}
+
+/* Minimal poster-style exhibition home page */
+.topbar, body > footer {display:none!important}
+.home-screen{max-width:none;width:calc(100% - 16px);min-height:calc(100vh - 16px);margin:8px auto 8px;padding:18px clamp(12px,3vw,48px) 0;border:3px solid #17652f;border-radius:24px;background:#fff}
+.poster-hero{padding-top:20px;padding-bottom:68px}
+.poster-footnote{display:none!important}
+@media(max-width:760px){.home-screen{width:calc(100% - 10px);min-height:calc(100vh - 10px);margin:5px auto;border-width:2px;border-radius:16px;padding-left:8px;padding-right:8px}.poster-hero{padding-top:20px;padding-bottom:68px}.institution-logos{border:0;border-radius:0;gap:7px}.logo-slot small{display:none}.logo-slot strong{font-size:clamp(7px,2vw,10px)}}
